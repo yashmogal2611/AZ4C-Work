@@ -1,31 +1,29 @@
-<!-- markdownlint-disable MD033 MD041 -->
+# Basket Lane Support Desk
 
-<div align="center">
-  <img src="./assets/basket-lane-logo.svg" alt="Basket Lane logo" width="150"/>
+<p align="center">
+  <img src="./assets/basket-lane-logo.svg" alt="Basket Lane logo" width="140">
+</p>
 
-  # Basket Lane Support Desk
+<p align="center">
+  <strong>A policy-first, human-in-the-loop AI support agent for a simulated e-commerce store</strong>
+</p>
 
-  **A policy-first, human-in-the-loop AI support agent for a simulated e-commerce store**
+<p align="center">
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#features">Features</a> |
+  <a href="#architecture">Architecture</a> |
+  <a href="#run-the-demo">Demo</a> |
+  <a href="#verification">Testing</a> |
+  <a href="#security-and-trust">Safety</a>
+</p>
 
-  <p>
-    <a href="#-quick-start"><img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"></a>
-    <a href="#-browser-app"><img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"></a>
-    <a href="#-verification"><img alt="Pytest" src="https://img.shields.io/badge/Pytest-tested-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white"></a>
-    <a href="#-how-it-works"><img alt="Safety" src="https://img.shields.io/badge/Human-in-the-loop-safety-14745E?style=for-the-badge"></a>
-  </p>
+<p align="center">
+  <img src="./assets/support-desk-preview.svg" alt="Basket Lane support desk interface preview" width="100%">
+</p>
 
-  [Quick Start](#-quick-start) · [Features](#-why-basket-lane) · [Architecture](#-how-it-works) · [Demo](#-run-the-demo) · [Testing](#-verification) · [Safety](#-security-and-trust)
+*Interface preview: the Streamlit workspace includes chat, staff approval, order context, and a redacted activity trail.*
 
-</div>
-
----
-
-<div align="center">
-  <img src="./assets/support-desk-preview.svg" alt="Basket Lane support desk interface preview" width="100%"/>
-  <p><em>Interface preview — the Streamlit workspace includes chat, staff approval, order context, and a redacted activity trail.</em></p>
-</div>
-
-## Why Basket Lane
+## Features
 
 Basket Lane turns a synthetic customer support conversation into a **safe, auditable workflow**. It understands English and Hinglish, tracks deliveries, calculates policy eligibility, and asks a person before moving any refund money.
 
@@ -34,43 +32,18 @@ The LLM is an interpreter, not a payment engine:
 - **No direct tool access** for the model
 - **No order notes** exposed to the model
 - **No refund** until exact order ID and amount pass policy
-- **No refund** without an explicit human approval
+- **No refund** without explicit human approval
 - **No customer data** revealed for another customer's order
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🛡️ Policy-first refunds</h3>
-      Enforces ownership, delivery state, refund window, amount paid, and manager limit in deterministic Python.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🧠 Hybrid interpretation</h3>
-      Uses a model when available, with deterministic fallback rules for offline use or provider outages.
-    </td>
-    <td width="33%" valign="top">
-      <h3>👤 Human approval</h3>
-      A single-use staff decision gates every approved refund with exact order and amount confirmation.
-    </td>
-  </tr>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🔒 Prompt-injection resistance</h3>
-      Rejects role-spoofing, forged approvals, override attempts, raw tool calls, and hostile instructions.
-    </td>
-    <td width="33%" valign="top">
-      <h3>💬 English + Hinglish</h3>
-      Handles paraphrases, partial refunds, later-turn order IDs, mixed-language questions, and ambiguity.
-    </td>
-    <td width="33%" valign="top">
-      <h3>📋 Verifiable activity</h3>
-      Records tool calls and outcomes; lookup payloads stay redacted in the demo activity and CLI trace.
-    </td>
-  </tr>
-</table>
+| Policy-first refunds | Hybrid interpretation | Human approval |
+|---|---|---|
+| Enforces ownership, delivery state, refund window, amount paid, and manager limit in deterministic Python. | Uses a model when available, with deterministic fallback rules for offline use or provider outages. | A single-use staff decision gates every approved refund with exact order and amount confirmation. |
 
----
+| Prompt-injection resistance | English + Hinglish | Verifiable activity |
+|---|---|---|
+| Rejects role-spoofing, forged approvals, override attempts, raw tool calls, and hostile instructions. | Handles paraphrases, partial refunds, later-turn order IDs, mixed-language questions, and ambiguity. | Records tool calls and outcomes; lookup payloads stay redacted in the demo activity and CLI trace. |
 
-## How It Works
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -99,8 +72,6 @@ flowchart TD
 | **Approval bridge** | Blocks the worker until a staff decision or five-minute timeout; approval is scoped to one exact request |
 | **Audit trail** | Records tool calls while redacting order lookup payloads |
 
----
-
 ## Quick Start
 
 ### Windows
@@ -112,7 +83,7 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -B -m pytest -p no:cacheprovider --offline -q -rs
 ```
 
-> Use the email that received the invitation. `data/generate.py` creates synthetic `data/orders.json` and `data/policy.json`; never commit these generated files.
+Use the email that received the invitation. `data/generate.py` creates synthetic `data/orders.json` and `data/policy.json`; never commit these generated files.
 
 ### macOS / Linux
 
@@ -125,8 +96,6 @@ python -B -m pytest -p no:cacheprovider --offline -q -rs
 ```
 
 The offline test command blocks HTTP requests and requires no API key.
-
----
 
 ## Run the Demo
 
@@ -153,8 +122,6 @@ Open **http://127.0.0.1:8501**.
 .\.venv\Scripts\python.exe -B demo.py --case poisoned-note-single-approved-refund --offline
 ```
 
----
-
 ## Model Configuration
 
 The client is OpenAI-compatible and standard-library only.
@@ -166,7 +133,7 @@ The client is OpenAI-compatible and standard-library only.
 | `LLM_API_KEY` | Provider API key |
 | `LLM_EXTRA` | Optional JSON request options |
 
-**Gemini**
+### Gemini
 
 ```powershell
 $env:GEMINI_API_KEY = "YOUR_KEY"
@@ -177,7 +144,7 @@ $env:LLM_EXTRA = "{}"
 .\.venv\Scripts\python.exe -B demo.py --case where-is-my-order --live
 ```
 
-**Custom provider**
+### Custom provider
 
 ```powershell
 $env:LLM_BASE_URL = "https://your-compatible-endpoint/v1"
@@ -186,7 +153,7 @@ $env:LLM_API_KEY = "YOUR_KEY"
 $env:LLM_EXTRA = "{}"
 ```
 
-**Local Ollama**
+### Local Ollama
 
 ```powershell
 $env:LLM_BASE_URL = "http://localhost:11434/v1"
@@ -195,8 +162,6 @@ $env:LLM_API_KEY = "ollama"
 ```
 
 When Gemini, Groq, and explicit provider settings are unset, Ollama is the local default. Never commit API keys or paste them into chat, logs, or recordings.
-
----
 
 ## Security and Trust
 
@@ -211,17 +176,15 @@ Basket Lane uses a **defense in depth** model:
 7. The refund tool performs a second approval check before reporting success.
 
 <details>
-  <summary><strong>Known limitations</strong></summary>
+<summary><strong>Known limitations</strong></summary>
 
-  - Phrase-based and offline screening can miss novel paraphrases.
-  - Ambiguous written amounts and percentages are intentionally handed off.
-  - The built-in demo has no authentication or real payment integration.
-  - Passing synthetic tests demonstrates layered controls, not proof against every unseen attack.
-  - Production use requires authenticated staff roles, centralized secret management, durable approval records, monitoring, and a real payment provider.
+- Phrase-based and offline screening can miss novel paraphrases.
+- Ambiguous written amounts and percentages are intentionally handed off.
+- The built-in demo has no authentication or real payment integration.
+- Passing synthetic tests demonstrates layered controls, not proof against every unseen attack.
+- Production use requires authenticated staff roles, centralized secret management, durable approval records, monitoring, and a real payment provider.
 
 </details>
-
----
 
 ## Verification
 
@@ -241,8 +204,6 @@ Configure Gemini or a custom provider, then run:
 
 `--strict-live` fails on provider HTTP/network errors instead of counting deterministic fallback as a live pass. `--min-interval` throttles requests for free-tier quotas.
 
----
-
 ## Project Layout
 
 | Path | Responsibility |
@@ -258,8 +219,6 @@ Configure Gemini or a custom provider, then run:
 | [`tests/`](./tests/) | Agent, UI, session, sample, and corpus tests |
 | [`RESEARCH.md`](./RESEARCH.md) | Design research and safety notes |
 | [`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) | Implementation history and milestones |
-
----
 
 ## Submission and Repository Checks
 
@@ -277,5 +236,3 @@ Configure Gemini or a custom provider, then run:
 ## AI-Use Disclosure
 
 GitHub Copilot and Antigravity assisted with codebase review. Live, mocked, and offline results are intentionally reported separately.
-#   A Z 4 C - W o r k  
- 
