@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Basket Lane</title>
+  <desc id="desc">A green basket with a coral lane accent</desc>
+  <rect width="240" height="240" rx="56" fill="#eef6f1"/>
+  <circle cx="120" cy="120" r="92" fill="#fff" stroke="#d7e3dc" stroke-width="3"/>
+  <path d="M78 112h84l-9 64H87z" fill="#14745e"/>
+  <path d="M94 112c0-21 12-38 26-38s26 17 26 38" fill="none" stroke="#14745e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M69 112h102" fill="none" stroke="#0f5847" stroke-width="12" stroke-linecap="round"/>
+  <path d="M94 132l26 26 26-26" fill="none" stroke="#eef6f1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="158" r="8" fill="#c46144"/>
+</svg>
